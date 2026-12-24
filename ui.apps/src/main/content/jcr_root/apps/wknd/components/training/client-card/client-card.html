@@ -1,0 +1,7 @@
+<!--/* DEMO (client side vs server side): AEM sends an empty shell. The clientlib JavaScript
+     fetches this component's .model.json and builds the HTML in the browser. */-->
+<div class="cmp-training cmp-training--client" data-sly-use.card="com.adobe.aem.guides.wknd.core.training.models.TrainingCard"
+     data-training-client-card="${card.jsonUrl}">
+    <p class="cmp-training__badge">Waiting for the browser to render this from ${card.jsonUrl}...</p>
+</div>
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.all @ categories='wknd.training'}"/>

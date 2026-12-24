@@ -1,0 +1,4 @@
+{
+  "greeting": "Hello, author! This value comes from config.author/",
+  "environment.label": "author"
+}

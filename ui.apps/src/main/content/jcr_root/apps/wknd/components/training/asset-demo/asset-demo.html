@@ -1,0 +1,25 @@
+<!--/* DEMO (Module 2 Assets, Module 3 workflow result): reads one asset and runs a DAM search. */-->
+<div class="cmp-training cmp-training--assets" data-sly-use.assets="com.adobe.aem.guides.wknd.core.training.models.AssetDemo">
+    <p class="cmp-training__badge">Assets demo</p>
+    <sly data-sly-test.found="${assets.assetFound}">
+        <h3 class="cmp-training__title">${assets.name}</h3>
+        <ul class="cmp-training__facts">
+            <li>MIME type: ${assets.mimeType}</li>
+            <li>dc:title: ${assets.title}</li>
+            <li>dc:description: ${assets.description}</li>
+            <li>Size: ${assets.width} x ${assets.height} px</li>
+            <li>Training workflow note: ${assets.trainingNote || 'not stamped yet: run the training workflow on this asset'}</li>
+        </ul>
+        <table class="cmp-training__table">
+            <tr><th>Rendition</th><th>MIME type</th><th>KB</th></tr>
+            <tr data-sly-list.r="${assets.renditions}"><td>${r.name}</td><td>${r.mimeType}</td><td>${r.sizeKb}</td></tr>
+        </table>
+    </sly>
+    <p data-sly-test="${!found}">Open the dialog and pick an asset${assets.assetPath ? ' (not found: ' : ''}${assets.assetPath}${assets.assetPath ? ')' : ''}.</p>
+    <sly data-sly-test="${assets.searchText}">
+        <h4>Search for "${assets.searchText}" in ${assets.searchRoot} (newest 5)</h4>
+        <ul><li data-sly-list.hit="${assets.searchHits}">${hit.title} <code>${hit.path}</code></li></ul>
+        <p data-sly-test="${!assets.searchHits}">No assets found.</p>
+    </sly>
+</div>
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.all @ categories='wknd.training'}"/>

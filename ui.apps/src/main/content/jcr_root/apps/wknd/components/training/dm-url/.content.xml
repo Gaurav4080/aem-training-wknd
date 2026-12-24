@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    jcr:primaryType="cq:Component"
+    jcr:title="Training: Dynamic Media URL"
+    jcr:description="Shows how a Dynamic Media URL carries size and format"
+    componentGroup="WKND.Content"/>

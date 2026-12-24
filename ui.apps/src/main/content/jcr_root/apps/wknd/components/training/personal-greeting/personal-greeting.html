@@ -1,0 +1,8 @@
+<!--/* DEMO (caching deep dive): this markup is the same for every visitor, so the page can be cached.
+     The browser then calls the uncacheable whoami servlet for the personal part. */-->
+<div class="cmp-training cmp-training--personal" data-training-whoami="${resource.path}.whoami.json">
+    <p class="cmp-training__badge">Cached part: the same for every visitor</p>
+    <p>${properties.intro || 'Welcome back!'}</p>
+    <p class="cmp-training__personal"><strong>Personal part:</strong> <span data-training-whoami-out>loading...</span></p>
+</div>
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.all @ categories='wknd.training'}"/>

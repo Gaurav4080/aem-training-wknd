@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    DEMO (Module 7, MSM): a custom rollout configuration.
+    Trigger "rollout" = runs when an author clicks Rollout on the blueprint.
+    Its sync actions run in order: the standard content update, then the custom
+    "trainingStamp" action from core (StampLiveActionFactory).
+-->
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:primaryType="cq:RolloutConfig"
+    jcr:title="Training: rollout and stamp"
+    jcr:description="Standard content update, then stamps each live copy page with the blueprint path and time"
+    cq:trigger="rollout">
+    <contentUpdate jcr:primaryType="cq:LiveSyncAction"/>
+    <contentCopy jcr:primaryType="cq:LiveSyncAction"/>
+    <contentDelete jcr:primaryType="cq:LiveSyncAction"/>
+    <referencesUpdate jcr:primaryType="cq:LiveSyncAction"/>
+    <orderChildren jcr:primaryType="cq:LiveSyncAction"/>
+    <trainingStamp jcr:primaryType="cq:LiveSyncAction"/>
+</jcr:root>

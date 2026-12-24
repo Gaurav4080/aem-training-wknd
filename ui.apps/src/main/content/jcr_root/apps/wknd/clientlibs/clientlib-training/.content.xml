@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    DEMO (developer track, client libraries):
+    - categories: the name pages and components use to load this library
+    - allowProxy: served from /etc.clientlibs/wknd/clientlibs/clientlib-training.js,
+      so visitors never need read access to /apps
+    - js.txt and css.txt list the files, in order, that are joined into one file
+-->
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:primaryType="cq:ClientLibraryFolder"
+    allowProxy="{Boolean}true"
+    categories="[wknd.training]"/>

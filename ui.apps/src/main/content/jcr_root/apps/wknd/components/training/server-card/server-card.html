@@ -1,0 +1,14 @@
+<!--/* DEMO (Module 1 stack, developer track): HTL calls the Sling Model on the server.
+     The HTML below is complete when it leaves AEM, so the dispatcher and CDN can cache it. */-->
+<div class="cmp-training cmp-training--server" data-sly-use.card="com.adobe.aem.guides.wknd.core.training.models.TrainingCard">
+    <p class="cmp-training__badge">Rendered on the SERVER at ${card.renderedAt}</p>
+    <h3 class="cmp-training__title">${card.title}</h3>
+    <p data-sly-test="${card.text}">${card.text}</p>
+    <ul class="cmp-training__facts">
+        <li>Page: ${card.pageTitle}</li>
+        <li>OSGi greeting: ${card.greeting}</li>
+        <li>Environment (from run-mode config): ${card.environment}</li>
+        <li>Same data as JSON: <a href="${card.jsonUrl}" target="_blank">${card.jsonUrl}</a></li>
+    </ul>
+</div>
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.all @ categories='wknd.training'}"/>

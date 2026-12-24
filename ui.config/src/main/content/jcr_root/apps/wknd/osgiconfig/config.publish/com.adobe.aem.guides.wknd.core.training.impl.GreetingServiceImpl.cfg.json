@@ -1,0 +1,4 @@
+{
+  "greeting": "Hello, visitor! This value comes from config.publish/",
+  "environment.label": "publish"
+}

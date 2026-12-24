@@ -1,0 +1,9 @@
+<!--/* DEMO (Module 0, the data layer): clicks are pushed to window.adobeDataLayer,
+     the same place analytics and personalisation tools listen. Open the browser console too. */-->
+<div class="cmp-training cmp-training--datalayer" data-training-datalayer>
+    <p class="cmp-training__badge">Data layer demo</p>
+    <button type="button" class="cmp-training__button" data-training-dl-event="${properties.label || 'Add to cart'}">${properties.label || 'Add to cart'}</button>
+    <button type="button" class="cmp-training__button" data-training-dl-event="Sign up for newsletter">Sign up for newsletter</button>
+    <pre class="cmp-training__log" data-training-dl-log>Events pushed to window.adobeDataLayer appear here.</pre>
+</div>
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.all @ categories='wknd.training'}"/>

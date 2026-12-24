@@ -1,0 +1,4 @@
+{
+  "greeting": "Hello from every environment (config/)",
+  "environment.label": "default"
+}

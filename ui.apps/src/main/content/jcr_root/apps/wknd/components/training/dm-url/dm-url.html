@@ -1,0 +1,12 @@
+<!--/* DEMO (Modules 5 and 6): one master file, many renditions created on request through the URL. */-->
+<div class="cmp-training cmp-training--dm" data-sly-use.dm="com.adobe.aem.guides.wknd.core.training.models.DynamicMediaUrl">
+    <p class="cmp-training__badge">Dynamic Media URL anatomy</p>
+    <p><code class="cmp-training__url">${dm.url}</code></p>
+    <table class="cmp-training__table">
+        <tr><th>Part</th><th>What it does</th></tr>
+        <tr data-sly-list.p="${dm.parts}"><td><code>${p.part}</code></td><td>${p.meaning}</td></tr>
+    </table>
+    <img data-sly-test="${dm.configured}" src="${dm.url}" alt="Dynamic Media demo image" class="cmp-training__img"/>
+    <p data-sly-test="${!dm.configured}">Add a company and asset name in the dialog. The local SDK has no Dynamic Media, so use a real Dynamic Media account to see the image.</p>
+</div>
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html" data-sly-call="${clientlib.all @ categories='wknd.training'}"/>

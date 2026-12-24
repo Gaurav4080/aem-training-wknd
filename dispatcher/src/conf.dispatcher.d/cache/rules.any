@@ -1,0 +1,12 @@
+#
+# This file contains the cache rules, and can be customized.
+#
+# By default, it includes the default rules.
+#
+
+$include "./default_rules.any"
+
+# DEMO (caching deep dive): never cache the personal part of a page.
+# Rules are checked in order and the last match wins, so this deny overrides
+# the default "cache everything" rule for *.whoami.json responses.
+/0300 { /glob "*.whoami.json" /type "deny" }
